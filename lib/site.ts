@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 
-export const SITE_URL = "https://apartmanyiv.cz";
+/** Produkce: GitHub Pages (nebo vlastní doména přes NEXT_PUBLIC_SITE_URL). */
+export const SITE_URL =
+  process.env.NEXT_PUBLIC_SITE_URL?.replace(/\/+$/, "") ||
+  "https://simivilasek-ship-it.github.io/apartmany-iv";
 export const SITE_NAME = "Apartmány I&V";
 export const SITE_OG_IMAGE = "/photos/hero/hero-01.jpg";
 
