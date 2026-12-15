@@ -1,0 +1,685 @@
+@import "tailwindcss";
+
+@theme {
+  /* Bordó + warm linen + matte brass */
+  --color-bg: #f6f3ef;
+  --color-bg-alt: #ece6df;
+  --color-dark: #26222a;
+  --color-accent: #8b2e3c;
+  --color-accent-lt: #732633;
+  --color-accent-warm: #b89b6a;
+  --color-ink: #26222a;
+  --color-mid: #5c5660;
+  --color-soft: #7a737c;
+  --color-card: #ece6df;
+  --color-line: rgba(184, 155, 106, 0.35);
+}
+
+@theme inline {
+  --font-sans: "Barlow", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Barlow", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --nav-h: 76px;
+  --bg-alt: var(--color-bg-alt);
+}
+
+.text-wrap-balance {
+  text-wrap: pretty;
+  text-wrap: balance;
+}
+
+@media (max-width: 768px) {
+  :root {
+    --nav-h: 68px;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--nav-h) + 8px);
+    overflow-x: hidden;
+  }
+
+  body {
+    background: var(--color-bg);
+    color: var(--color-ink);
+    overflow-x: hidden;
+    line-height: 1.6;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    line-height: 1.15;
+    font-weight: 600;
+    color: var(--color-ink);
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-dark);
+    border-radius: 3px;
+  }
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s ease,
+    translate 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.reveal.active {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+ *  Hero — full-bleed (jako zatepleni-vilasek.cz), barvy JI
+ * ------------------------------------------------------------------------- */
+.hero {
+  position: relative;
+  display: flex;
+  width: 100%;
+  min-height: 100svh;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-end;
+  overflow: hidden;
+  background: #26222a;
+  color: #f6f3ef;
+}
+
+.hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-media::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(
+      90deg,
+      rgba(36, 39, 43, 0.82) 0%,
+      rgba(36, 39, 43, 0.68) 42%,
+      rgba(36, 39, 43, 0.58) 100%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.62) 0%,
+      rgba(0, 0, 0, 0.35) 18%,
+      rgba(0, 0, 0, 0.22) 48%,
+      rgba(0, 0, 0, 0.42) 100%
+    );
+}
+
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.hero-photo--mobile {
+  display: block;
+  object-position: center 35%;
+}
+
+.hero-photo--desktop {
+  display: none;
+  object-position: center 40%;
+}
+
+.hero-shell {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: calc(var(--nav-h) + 28px) 20px 40px;
+}
+
+.hero-copy {
+  display: flex;
+  width: 100%;
+  max-width: 36rem;
+  flex-direction: column;
+  align-items: flex-start;
+  color: #f6f3ef;
+}
+
+.hero-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(246, 243, 239, 0.92);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero h1 {
+  max-width: none;
+  margin: 0;
+  font-size: clamp(1.9rem, 7vw, 2.55rem);
+  line-height: 1.16;
+  font-weight: 600;
+  color: #fff;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+  text-wrap: balance;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+}
+
+.hero-sub {
+  max-width: 28em;
+  margin: 14px 0 0;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: rgba(246, 243, 239, 0.95);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.hero-actions {
+  display: flex;
+  width: 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.hero-btn {
+  display: inline-flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  padding: 12px 18px;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.hero-btn-solid {
+  width: 100%;
+  max-width: 100%;
+  border: 0;
+  background: var(--color-accent);
+  color: #fff;
+}
+
+.hero-btn-solid:hover {
+  background: var(--color-accent-lt);
+  color: #fff;
+}
+
+.hero-btn-call {
+  width: 100%;
+  border: 1.5px solid rgba(246, 243, 239, 0.75);
+  background: transparent;
+  color: #fff;
+  white-space: nowrap;
+}
+
+.hero-btn-call:hover {
+  background: rgba(246, 243, 239, 0.12);
+  border-color: #fff;
+  transform: translateY(-2px);
+}
+
+.hero-facts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+  color: #fff;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.45);
+}
+
+.hero-tick {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid rgba(246, 243, 239, 0.85);
+  border-radius: 999px;
+  font-size: 10px;
+  line-height: 1;
+  color: #fff;
+}
+
+/* Desktop — světlý split; ostrá fotka (bez měkké masky); mobil beze změny */
+@media (min-width: 1024px) {
+  .hero {
+    min-height: 920px;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: var(--nav-h);
+    background: var(--color-bg);
+    color: var(--color-ink);
+  }
+
+  .hero-media {
+    inset: 0 0 0 auto;
+    width: 50%;
+    mask-image: none;
+  }
+
+  /* Měkký přechod do pozadí (bez viditelné hrany) + lehký bílý filtr */
+  .hero-media::after {
+    display: block;
+    background:
+      linear-gradient(
+        90deg,
+        var(--color-bg) 0%,
+        rgba(246, 243, 239, 0.92) 8%,
+        rgba(246, 243, 239, 0.55) 22%,
+        rgba(246, 243, 239, 0.18) 38%,
+        rgba(246, 243, 239, 0) 55%
+      ),
+      rgba(255, 255, 255, 0.18);
+  }
+
+  .hero-photo--mobile {
+    display: none;
+  }
+
+  .hero-photo--desktop {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+  }
+
+  .hero-shell {
+    width: 100%;
+    max-width: 1200px;
+    padding: 56px 24px;
+  }
+
+  .hero-copy {
+    max-width: 32rem;
+    color: var(--color-ink);
+  }
+
+  .hero-kicker {
+    font-size: 12px;
+    color: var(--color-accent);
+    text-shadow: none;
+  }
+
+  .hero h1 {
+    max-width: none;
+    font-size: clamp(2.35rem, 3.4vw, 3.1rem);
+    line-height: 1.12;
+    font-weight: 700;
+    color: var(--color-ink);
+    white-space: pre-line;
+    text-wrap: unset;
+    text-shadow: none;
+  }
+
+  .hero-sub {
+    max-width: 30em;
+    margin-top: 18px;
+    font-size: clamp(1.05rem, 1.5vw, 1.15rem);
+    color: var(--color-mid);
+    text-shadow: none;
+  }
+
+  .hero-actions {
+    width: auto;
+    flex-flow: wrap;
+    align-items: center;
+    margin-top: 28px;
+  }
+
+  .hero-btn {
+    width: auto;
+    min-height: 50px;
+  }
+
+  .hero-btn-call {
+    width: auto;
+    border: 1.5px solid var(--color-accent);
+    background: transparent;
+    color: var(--color-accent);
+    padding: 12px 22px;
+  }
+
+  .hero-btn-call:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #fff;
+    transform: none;
+  }
+
+  .hero-facts {
+    flex-flow: wrap;
+    gap: 14px 28px;
+  }
+
+  .hero-facts li {
+    font-size: 15px;
+    color: var(--color-ink);
+    text-shadow: none;
+  }
+
+  .hero-tick {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-btn,
+  .hero-btn-call:hover {
+    transition: none;
+    transform: none;
+  }
+}
+
+.menu-toggle--light span {
+  background: #f6f3ef;
+}
+
+/* ---------------------------------------------------------------------------
+ *  Recenze — Swiper karty
+ * ------------------------------------------------------------------------- */
+.reviews-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.reviews-swiper .swiper-slide {
+  height: auto;
+  box-sizing: border-box;
+}
+
+.review-card {
+  min-height: 280px;
+}
+
+.review-nav {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: var(--color-bg);
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    opacity 0.2s ease;
+}
+
+.review-nav:hover {
+  background: #fff;
+  border-color: rgba(38, 34, 42, 0.28);
+}
+
+.review-nav.swiper-button-disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+/* ---------------------------------------------------------------------------
+ *  Apartmán — Swiper coverflow
+ * ------------------------------------------------------------------------- */
+.apartment-coverflow {
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: visible;
+}
+
+.apartment-coverflow-swiper {
+  overflow: hidden;
+  padding: 12px 0 8px;
+  perspective: 1200px;
+}
+
+.apartment-coverflow-swiper .swiper-wrapper {
+  align-items: stretch;
+  transition-timing-function: ease-out !important;
+}
+
+.apartment-coverflow-swiper .apartment-coverflow-slide {
+  width: 72vw;
+  height: auto;
+  box-sizing: border-box;
+}
+
+@media (min-width: 768px) {
+  .apartment-coverflow-swiper .apartment-coverflow-slide {
+    width: 420px;
+  }
+}
+
+.apartment-coverflow-card {
+  display: block;
+  height: 100%;
+  text-decoration: none;
+  color: inherit;
+}
+
+.apartment-coverflow-photo {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--color-bg-alt);
+  box-shadow: 0 18px 40px rgba(36, 39, 43, 0.16);
+}
+
+.apartment-coverflow-title {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  margin: 0;
+  padding: 2.25rem 1rem 1rem;
+  background: linear-gradient(180deg, transparent 0%, rgba(36, 39, 43, 0.72) 100%);
+  font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: #fff;
+  text-align: center;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+}
+
+.apartment-coverflow-dim {
+  position: absolute;
+  inset: 0;
+  background: rgba(36, 39, 43, 0.25);
+  opacity: 1;
+  pointer-events: none;
+  transition: opacity 0.6s ease-out;
+}
+
+.apartment-coverflow-slide.swiper-slide-active .apartment-coverflow-dim {
+  opacity: 0;
+}
+
+.apartment-coverflow-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.apartment-coverflow-nav {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--color-dark);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.apartment-coverflow-nav:hover {
+  background: #fff;
+  border-color: rgba(36, 39, 43, 0.28);
+}
+
+.apartment-coverflow-counter {
+  min-width: 4.5rem;
+  text-align: center;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--color-mid);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .apartment-coverflow-dim {
+    transition: none;
+  }
+}
+
+.menu-toggle span {
+  transition:
+    transform 0.3s ease,
+    opacity 0.3s ease;
+}
+
+.menu-toggle.is-open span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.menu-toggle.is-open span:nth-child(2) {
+  opacity: 0;
+}
+
+.menu-toggle.is-open span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+@media (max-width: 1023px) {
+  .nav-menu {
+    position: fixed;
+    top: var(--nav-h);
+    left: -100%;
+    z-index: 999;
+    display: flex;
+    width: 100%;
+    max-height: calc(100dvh - var(--nav-h));
+    flex-direction: column;
+    align-items: stretch;
+    gap: 4px;
+    overflow-y: auto;
+    border-bottom: 1px solid var(--color-line);
+    background: rgba(255, 255, 255, 0.96);
+    padding: 24px 0 36px;
+    visibility: hidden;
+    backdrop-filter: blur(16px);
+    transition: left 0.3s ease, visibility 0.3s ease;
+  }
+
+  .nav-menu.is-open {
+    left: 0;
+    visibility: visible;
+  }
+
+  .nav-menu li {
+    text-align: center;
+  }
+
+  .nav-menu a {
+    display: block;
+    padding: 14px 24px;
+    font-size: 16px;
+  }
+
+  .nav-menu a.nav-cta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 24px 0;
+    border-radius: 8px;
+  }
+}

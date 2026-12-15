@@ -1,0 +1,17 @@
+node_modules/
+.next/
+out/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env*.local
+tsconfig.tsbuildinfo
+
+# Leftover / source dumps (not part of the Next app)
+web/
+Apartmán*/
+Apartmány*/
+Fota*/
+
+.github/workflows/
