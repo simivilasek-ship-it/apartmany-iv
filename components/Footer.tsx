@@ -26,7 +26,7 @@ export function Footer({ locale }: { locale: Locale }) {
   ];
 
   return (
-    <footer className="bg-dark pt-16 pb-24 text-white/65 max-lg:pb-28">
+    <footer className="bg-dark pt-16 pb-24 text-white/65 max-md:pb-[calc(6.5rem+env(safe-area-inset-bottom,0px))]">
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.1fr_auto_auto] lg:gap-[60px]">
           <div>

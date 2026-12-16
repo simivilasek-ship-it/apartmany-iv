@@ -10,7 +10,7 @@ export function HomeTeasers({ locale }: { locale: Locale }) {
   return (
     <section
       id="apartmany"
-      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
+      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg py-16 pb-28 md:py-20 md:pb-20 lg:py-[100px] lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
         <SectionHeader
@@ -35,7 +35,7 @@ export function HomeTeasers({ locale }: { locale: Locale }) {
                     {copy.facts}
                   </p>
                   <p className="mt-3 flex-1 text-[14px] leading-[1.65] text-mid">{copy.text}</p>
-                  <span className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition group-hover:text-accent-lt">
+                  <span className="mt-5 mb-1 inline-flex items-center gap-1.5 text-sm font-semibold text-accent transition group-hover:text-accent-lt">
                     {t.homeTeaser.viewMore}
                     <span aria-hidden="true">→</span>
                   </span>

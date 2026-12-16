@@ -29,7 +29,9 @@ export function SiteChrome({
         />
       ))}
       <Header locale={locale} page={page} />
-      <main>{children}</main>
+      <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+        {children}
+      </main>
       <Footer locale={locale} />
       <FabCall locale={locale} />
     </>

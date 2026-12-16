@@ -7,7 +7,7 @@ export function FabCall({ locale }: { locale: Locale }) {
   const href = HAS_PHONE ? PHONE_HREF : sectionHref("contact");
   const label = HAS_PHONE ? `${t.nav.call} ${PHONE_LABEL}` : t.nav.call;
   const className =
-    "fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-[900] inline-flex size-11 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_24px_rgba(139,46,60,0.4)] no-underline transition hover:bg-accent-lt md:hidden sm:right-5";
+    "fixed right-3 bottom-[max(0.75rem,env(safe-area-inset-bottom,0px))] z-[900] inline-flex size-10 items-center justify-center rounded-full bg-accent text-white shadow-[0_8px_24px_rgba(139,46,60,0.4)] no-underline transition hover:bg-accent-lt md:hidden";
 
   if (HAS_PHONE) {
     return (

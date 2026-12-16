@@ -82,7 +82,9 @@ const APT_PHOTO_COUNTS: Record<1 | 2 | 3 | 4, number> = {
 
 /** Vyřazené fotky (garážová vrata, schodiště, duplicitní ložnice). */
 const APT_PHOTO_EXCLUDES: Partial<Record<1 | 2 | 3 | 4, readonly number[]>> = {
-  1: [3, 5, 6, 9],
+  1: [3, 5, 6, 9, 12, 14, 15],
+  2: [8],
+  3: [2, 8],
 };
 
 function pad2(n: number): string {
@@ -96,7 +98,7 @@ function aptAlt(apt: 1 | 2 | 3 | 4): string {
 export function getApartmentPhotos(
   apt: 1 | 2 | 3 | 4,
   _locale: Locale = "cs",
-  limit = GALLERY_CAP,
+  limit = Number.POSITIVE_INFINITY,
 ): GalleryImage[] {
   const total = APT_PHOTO_COUNTS[apt];
   const excluded = new Set(APT_PHOTO_EXCLUDES[apt] ?? []);
