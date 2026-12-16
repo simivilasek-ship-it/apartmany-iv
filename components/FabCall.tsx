@@ -12,12 +12,12 @@ export function FabCall({ locale }: { locale: Locale }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const targets: Element[] = [
+    const targets = [
       document.getElementById(sectionIds.contact),
       document.getElementById(sectionIds.surroundings),
       document.getElementById("paticka"),
       document.querySelector("footer"),
-    ].filter((el): el is Element => Boolean(el));
+    ].filter((el): el is HTMLElement => el instanceof HTMLElement);
 
     if (targets.length === 0) return;
 
