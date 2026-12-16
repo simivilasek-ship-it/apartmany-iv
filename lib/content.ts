@@ -80,11 +80,12 @@ const APT_PHOTO_COUNTS: Record<1 | 2 | 3 | 4, number> = {
   4: 30,
 };
 
-/** Vyřazené fotky (garážová vrata, schodiště, duplicitní ložnice). */
+/** Vyřazené fotky (garáž, schodiště, duplicity, poškozené snímky). */
 const APT_PHOTO_EXCLUDES: Partial<Record<1 | 2 | 3 | 4, readonly number[]>> = {
   1: [3, 5, 6, 9, 12, 14, 15],
-  2: [8],
-  3: [2, 8],
+  2: [8, 13, 24, 28],
+  3: [2, 7, 8, 12, 13, 29, 31],
+  4: [23, 28],
 };
 
 function pad2(n: number): string {
