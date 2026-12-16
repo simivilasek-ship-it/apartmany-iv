@@ -472,12 +472,12 @@ export const imageSizes: Record<string, [number, number]> = {
     818
   ],
   "/photos/okoli/okoli-01.jpg": [
-    4000,
-    3000
+    1024,
+    578
   ],
   "/photos/okoli/okoli-02.jpg": [
-    4000,
-    2252
+    1008,
+    756
   ]
 } as const;
 

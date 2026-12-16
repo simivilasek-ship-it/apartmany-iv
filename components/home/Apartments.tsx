@@ -42,7 +42,7 @@ export function Apartments({ locale }: { locale: Locale }) {
               <article
                 key={apt.id}
                 id={apt.sectionId}
-                className="scroll-mt-[calc(var(--nav-h)+12px)]"
+                className="scroll-mt-[calc(var(--nav-h)+24px)]"
               >
                 <Reveal>
                   <div className="mb-6 max-w-[40rem] md:mb-8">

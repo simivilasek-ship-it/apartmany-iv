@@ -6,6 +6,7 @@ import {
   ctaAccentOutline,
   ctaPrimary,
   getDict,
+  priceRows,
   pricingIncludes,
 } from "@/lib/content";
 import { sectionHref, sectionIds, type Locale } from "@/lib/site";
@@ -16,7 +17,7 @@ export function Pricing({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.pricing}
-      className="scroll-mt-[calc(var(--nav-h)+12px)] border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
+      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
@@ -29,6 +30,26 @@ export function Pricing({ locale }: { locale: Locale }) {
         <Reveal className="grid grid-cols-1 items-start gap-7 lg:grid-cols-2 lg:gap-10">
           <div className="rounded-[14px] border border-line bg-card px-6 py-7 shadow-[0_2px_8px_rgba(36,39,43,0.07)] sm:px-8 sm:py-8">
             <h3 className="mb-4 text-lg font-semibold text-dark">{t.pricing.pricesHeading}</h3>
+            <ul className="m-0 flex list-none flex-col gap-4 p-0">
+              {priceRows.map((row) => (
+                <li
+                  key={row.name}
+                  className="border-b border-line pb-4 last:border-b-0 last:pb-0"
+                >
+                  <p className="m-0 text-[15px] font-semibold text-dark">{row.name}</p>
+                  <p className="mt-1.5 text-[15px] leading-[1.6] text-mid">
+                    {t.pricing.priceLabel}:{" "}
+                    <span className="font-semibold text-dark">{row.price}</span>
+                  </p>
+                  <p className="mt-0.5 text-[15px] leading-[1.6] text-mid">
+                    {t.pricing.nonRefundableLabel}:{" "}
+                    <span className="font-semibold text-dark">{row.nonRefundable}</span>
+                  </p>
+                </li>
+              ))}
+            </ul>
+
+            <h3 className="mt-8 mb-4 text-lg font-semibold text-dark">{t.pricing.includesHeading}</h3>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {pricingIncludes.map((row) => (
                 <li
@@ -43,9 +64,8 @@ export function Pricing({ locale }: { locale: Locale }) {
               ))}
             </ul>
             <p className="mt-5 border-t border-line pt-5 text-sm leading-[1.7] text-mid">
-              {t.pricing.stayFee}
+              {t.pricing.note}
             </p>
-            <p className="mt-3 text-sm leading-[1.7] text-mid">{t.pricing.note}</p>
             <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
               <a
                 href={BOOKING_URL}

@@ -39,7 +39,7 @@
 @layer base {
   html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--nav-h) + 8px);
+    scroll-padding-top: calc(var(--nav-h) + 24px);
     overflow-x: hidden;
   }
 

@@ -42,7 +42,7 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.contact}
-      className="scroll-mt-[calc(var(--nav-h)+12px)] border-t border-line bg-bg pt-16 pb-16 md:pt-20 md:pb-20 lg:pt-[100px] lg:pb-[100px]"
+      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg pt-16 pb-28 md:pt-20 md:pb-20 lg:pt-[100px] lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="mb-12 max-w-[40rem] md:mb-16">
