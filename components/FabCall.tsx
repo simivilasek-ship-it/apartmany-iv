@@ -12,11 +12,12 @@ export function FabCall({ locale }: { locale: Locale }) {
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const targets = [
+    const targets: Element[] = [
       document.getElementById(sectionIds.contact),
       document.getElementById(sectionIds.surroundings),
+      document.getElementById("paticka"),
       document.querySelector("footer"),
-    ].filter((el): el is Element => el != null);
+    ].filter((el): el is Element => Boolean(el));
 
     if (targets.length === 0) return;
 
@@ -31,7 +32,6 @@ export function FabCall({ locale }: { locale: Locale }) {
       },
       {
         root: null,
-        // Skrýt dřív, než FAB přejede přes obsah
         rootMargin: "0px 0px -12% 0px",
         threshold: 0.05,
       },
@@ -52,7 +52,13 @@ export function FabCall({ locale }: { locale: Locale }) {
 
   if (HAS_PHONE) {
     return (
-      <a href={href} aria-label={label} aria-hidden={hidden} tabIndex={hidden ? -1 : undefined} className={className}>
+      <a
+        href={href}
+        aria-label={label}
+        aria-hidden={hidden}
+        tabIndex={hidden ? -1 : undefined}
+        className={className}
+      >
         <PhoneIcon />
       </a>
     );
