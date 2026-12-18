@@ -94,6 +94,9 @@ export function Contact({ locale }: { locale: Locale }) {
                     {t.contact.phonePlaceholder}
                   </p>
                 )}
+                <p className="mt-3 max-md:pr-14 text-[15px] leading-[1.8] text-pretty text-mid">
+                  {t.contact.bestPriceNote}
+                </p>
               </div>
 
               {HAS_WHATSAPP ? (

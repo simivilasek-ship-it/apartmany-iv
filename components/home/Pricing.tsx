@@ -25,7 +25,11 @@ export function Pricing({ locale }: { locale: Locale }) {
           title={t.pricing.title}
           subtitle={t.pricing.subtitle}
           className="mb-8 md:mb-12"
-        />
+        >
+          <p className="mt-4 max-w-[560px] max-md:pr-14 text-base leading-[1.75] text-pretty text-mid">
+            {t.pricing.bestPriceNote}
+          </p>
+        </SectionHeader>
 
         <Reveal className="grid grid-cols-1 items-start gap-7 lg:grid-cols-2 lg:gap-10">
           <div className="rounded-[14px] border border-line bg-card px-6 py-7 shadow-[0_2px_8px_rgba(36,39,43,0.07)] sm:px-8 sm:py-8">

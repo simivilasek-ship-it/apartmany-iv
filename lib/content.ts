@@ -399,6 +399,8 @@ const cs = {
     title: "Ceník",
     subtitle:
       "Ceny platí celý rok za celý apartmán a noc. Při nevratné rezervaci sleva 10 %.",
+    bestPriceNote:
+      "Při přímé rezervaci přes naše webové stránky nebo telefonicky získáte vždy nejvýhodnější cenu bez provizí rezervačních portálů.",
     currency: "Kč",
     pricesHeading: "Ceny za noc",
     includesHeading: "Co je v ceně",
@@ -449,6 +451,8 @@ const cs = {
     title: "Napsat dotaz",
     subtitle: "Pošlete termín a počet osob. Ozveme se co nejdříve.",
     phonePrimary: "Telefon",
+    bestPriceNote:
+      "Při přímé rezervaci přes naše webové stránky nebo telefonicky získáte vždy nejvýhodnější cenu bez provizí rezervačních portálů.",
     phonePlaceholder: PHONE_LABEL,
     email: "E-mail",
     emailPlaceholder: EMAIL,
