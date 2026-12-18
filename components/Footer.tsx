@@ -28,7 +28,7 @@ export function Footer({ locale }: { locale: Locale }) {
   return (
     <footer
       id="paticka"
-      className="bg-dark pt-16 pb-24 text-white/65 max-md:pb-10"
+      className="bg-dark pt-16 pb-24 text-white/65 max-md:pb-28"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.1fr_auto_auto] lg:gap-[60px]">

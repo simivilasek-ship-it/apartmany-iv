@@ -3,6 +3,9 @@
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import {
+  apartmentsMeta,
+  czk,
+  ratesFor,
   EMAIL,
   EMAIL_HREF,
   getDict,
@@ -14,15 +17,23 @@ import {
 } from "@/lib/content";
 import { routes, type Locale } from "@/lib/site";
 
+const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
+const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
+const emailOnly = !web3Key && !formEndpoint;
+const dayMs = 86_400_000;
+
+function nextDay(iso: string) {
+  if (!iso) return undefined;
+  return new Date(Date.parse(iso) + dayMs).toISOString().slice(0, 10);
+}
+
 const field =
-  "w-full appearance-none rounded-lg border border-line bg-bg px-4 py-[13px] font-sans text-base text-ink outline-none transition-[border-color,background-color] duration-200 placeholder:text-soft focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/30 aria-[invalid=true]:border-red-600 md:text-[15px]";
+  "min-w-0 w-full rounded-lg border border-line bg-bg px-4 py-[13px] font-sans text-base text-ink outline-none transition-[border-color,background-color] duration-200 placeholder:text-soft focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/30 aria-[invalid=true]:border-red-600 md:text-[15px]";
 const labelClass = "text-[13px] font-semibold tracking-[0.3px] text-dark";
 
-type FieldErrors = Partial<
-  Record<"arrival" | "departure" | "name" | "contact" | "gdpr", string>
->;
+type FieldErrors = Partial<Record<"arrival" | "departure" | "name" | "contact" | "gdpr", string>>;
 
-type ErrorKind = "none" | "validation" | "tooFast" | "notConfigured" | "sendError";
+type ErrorKind = "none" | "validation" | "tooFast" | "sendError";
 
 function todayISO(): string {
   const now = new Date();
@@ -45,6 +56,21 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const mountedAt = useRef(0);
   const [minDate, setMinDate] = useState("");
   const [arrivalValue, setArrivalValue] = useState("");
+  const [departureValue, setDepartureValue] = useState("");
+  const [guestCount, setGuestCount] = useState(2);
+  const [apartmentId, setApartmentId] = useState("");
+  const options = apartmentsMeta.filter((apt) => !apt.couplesOnly || guestCount === 2);
+  const selected = options.find((apt) => String(apt.id) === apartmentId);
+  const nights = (Date.parse(departureValue) - Date.parse(arrivalValue)) / dayMs;
+  const rates = selected && ratesFor(selected.id);
+
+  function resetStay() {
+    setArrivalValue("");
+    setDepartureValue("");
+    setGuestCount(2);
+    setApartmentId("");
+  }
+
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errors, setErrors] = useState<FieldErrors>({});
   const [errorKind, setErrorKind] = useState<ErrorKind>("none");
@@ -52,6 +78,8 @@ export function ContactForm({ locale }: { locale: Locale }) {
   useEffect(() => {
     mountedAt.current = Date.now();
     setMinDate(todayISO());
+    const id = new URLSearchParams(window.location.search).get("apartman");
+    if (id && apartmentsMeta.some((apt) => String(apt.id) === id)) setApartmentId(id);
   }, []);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
@@ -64,7 +92,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
     if (String(data.get("website") ?? "").trim()) {
       setStatus("success");
       form.reset();
-      setArrivalValue("");
+      resetStay();
       setErrors({});
       setErrorKind("none");
       return;
@@ -96,18 +124,28 @@ export function ContactForm({ locale }: { locale: Locale }) {
     if (!gdpr) nextErrors.gdpr = t.contact.errors.gdpr;
 
     setErrors(nextErrors);
-    if (Object.keys(nextErrors).length > 0) {
+    const firstError = Object.keys(nextErrors)[0];
+    if (firstError) {
+      form.querySelector<HTMLElement>(`[name="${firstError}"]`)?.focus();
       setStatus("idle");
       setErrorKind("validation");
       return;
     }
 
-    const web3Key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY?.trim();
-    const formEndpoint = process.env.NEXT_PUBLIC_FORM_ENDPOINT?.trim();
-
-    if (!web3Key && !formEndpoint) {
-      setStatus("error");
-      setErrorKind("notConfigured");
+    if (emailOnly) {
+      const body = [
+        "Dobrý den, máte prosím volný termín?",
+        `Příjezd: ${arrival}`,
+        `Odjezd: ${departure}`,
+        `Počet osob: ${guests}`,
+        `Apartmán: ${apartment || "bez preference"}`,
+        message,
+        name,
+        contact,
+      ].join("\n");
+      setStatus("idle");
+      setErrorKind("none");
+      window.location.href = `${EMAIL_HREF}?subject=${encodeURIComponent("Poptávka ubytování")}&body=${encodeURIComponent(body)}`;
       return;
     }
 
@@ -157,7 +195,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
 
       setStatus("success");
       form.reset();
-      setArrivalValue("");
+      resetStay();
       setErrors({});
       setErrorKind("none");
     } catch {
@@ -181,6 +219,17 @@ export function ContactForm({ locale }: { locale: Locale }) {
   return (
     <form
       noValidate
+      method="post"
+      onChange={(event) => {
+        if (status === "success") setStatus("idle");
+        const fieldName = event.target.getAttribute("name") as keyof FieldErrors;
+        if (errors[fieldName]) {
+          const updated = { ...errors };
+          delete updated[fieldName];
+          setErrors(updated);
+          if (!Object.keys(updated).length) setErrorKind("none");
+        }
+      }}
       onSubmit={onSubmit}
       className="relative flex flex-col gap-5 rounded-[14px] border border-line bg-card px-10 py-11 shadow-[0_8px_32px_rgba(36,39,43,0.08)] max-md:px-5 max-md:py-7"
     >
@@ -237,7 +286,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor={`${formId}-arrival`} className={labelClass}>
             {t.contact.arrival}
@@ -248,7 +297,10 @@ export function ContactForm({ locale }: { locale: Locale }) {
             type="date"
             min={minDate || undefined}
             value={arrivalValue}
-            onChange={(e) => setArrivalValue(e.target.value)}
+            onChange={(e) => {
+              setArrivalValue(e.target.value);
+              if (departureValue <= e.target.value) setDepartureValue("");
+            }}
             className={field}
             aria-invalid={errors.arrival ? true : undefined}
             aria-describedby={errors.arrival ? `${formId}-arrival-err` : undefined}
@@ -268,7 +320,9 @@ export function ContactForm({ locale }: { locale: Locale }) {
             id={`${formId}-departure`}
             name="departure"
             type="date"
-            min={arrivalValue || minDate || undefined}
+            min={nextDay(arrivalValue || minDate)}
+            value={departureValue}
+            onChange={(e) => setDepartureValue(e.target.value)}
             className={field}
             aria-invalid={errors.departure ? true : undefined}
             aria-describedby={errors.departure ? `${formId}-departure-err` : undefined}
@@ -280,11 +334,21 @@ export function ContactForm({ locale }: { locale: Locale }) {
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-2">
+        <div className="flex flex-col gap-2 sm:col-span-2">
           <label htmlFor={`${formId}-guests`} className={labelClass}>
             {t.contact.guests}
           </label>
-          <select id={`${formId}-guests`} name="guests" defaultValue="2" className={field}>
+          <select
+            id={`${formId}-guests`}
+            name="guests"
+            value={guestCount}
+            className={field}
+            onChange={(e) => {
+              const count = Number(e.target.value);
+              setGuestCount(count);
+              if (count !== 2 && selected?.couplesOnly) setApartmentId("");
+            }}
+          >
             {Array.from({ length: MAX_GUESTS }, (_, i) => i + 1).map((n) => (
               <option key={n} value={n}>
                 {t.contact.guestsUnit(n)}
@@ -298,24 +362,51 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <label htmlFor={`${formId}-apartment`} className={labelClass}>
           {t.contact.apartment}
         </label>
-        <select id={`${formId}-apartment`} name="apartment" defaultValue="" className={field}>
+        <select
+          id={`${formId}-apartment`}
+          name="apartment"
+          value={apartmentId}
+          onChange={(e) => setApartmentId(e.target.value)}
+          className={field}
+        >
           <option value="">{t.contact.apartmentAny}</option>
-          {[1, 2, 3, 4].map((n) => (
+          {options.map(({ id: n }) => (
             <option key={n} value={String(n)}>
-              {`Apartmán ${n}`}
+              {t.apartments.items[n - 1].name}
             </option>
           ))}
         </select>
+        {guestCount !== 2 && <p className="text-sm text-mid">Apartmány 3 a 4 jsou pouze pro páry.</p>}
+        <div aria-live="polite" className="text-sm text-mid">
+          {nights > 0 &&
+            arrivalValue >= minDate &&
+            (rates ? (
+              <div className="mt-2 rounded-lg bg-bg p-4">
+                <p className="font-semibold text-dark">
+                  Cena za pobyt ({nights} × {czk(rates.price)})
+                </p>
+                <p>
+                  Standardní cena <strong>{czk(nights * rates.price)}</strong>
+                </p>
+                <p>
+                  Nevratná rezervace <strong>{czk(nights * rates.nonRefundable)}</strong>
+                </p>
+                <p className="mt-2">Cena zahrnuje poplatek z pobytu. Volný termín vám potvrdíme.</p>
+              </div>
+            ) : (
+              "Pro výpočet ceny vyberte konkrétní apartmán."
+            ))}
+        </div>
       </div>
 
       <div className="flex flex-col gap-2">
         <label htmlFor={`${formId}-message`} className={labelClass}>
-          {t.contact.message}{" "}
-          <span className="font-normal text-soft">{t.contact.messageOptional}</span>
+          {t.contact.message} <span className="font-normal text-soft">{t.contact.messageOptional}</span>
         </label>
         <textarea
           id={`${formId}-message`}
           name="message"
+          maxLength={1000}
           rows={3}
           placeholder={t.contact.messagePlaceholder}
           className={`${field} min-h-[96px] resize-y`}
@@ -335,6 +426,8 @@ export function ContactForm({ locale }: { locale: Locale }) {
           {t.contact.gdprPrefix}{" "}
           <Link
             href={routes.privacy}
+            target="_blank"
+            rel="noopener noreferrer"
             className="font-semibold text-accent underline underline-offset-2 hover:text-accent-lt"
           >
             {t.contact.gdprLink}
@@ -355,25 +448,29 @@ export function ContactForm({ locale }: { locale: Locale }) {
         {errorKind === "validation" ? (
           <p className="text-sm text-red-700">{t.contact.fixErrors}</p>
         ) : null}
-        {errorKind === "tooFast" ? (
-          <p className="text-sm text-red-700">{t.contact.tooFast}</p>
-        ) : null}
-        {errorKind === "notConfigured" || errorKind === "sendError" ? (
+        {errorKind === "tooFast" ? <p className="text-sm text-red-700">{t.contact.tooFast}</p> : null}
+        {errorKind === "sendError" ? (
           <p className="text-sm text-red-700">
-            {errorKind === "notConfigured"
-              ? t.contact.notConfiguredPrefix
-              : t.contact.sendErrorPrefix}{" "}
-            {fallbackContact}.
+            {t.contact.sendErrorPrefix} {fallbackContact}.
           </p>
         ) : null}
       </div>
 
+      {emailOnly && (
+        <p className="text-sm text-mid">
+          Otevře se vaše poštovní aplikace. Zprávu v ní ještě odešlete. Pokud se neotevře, napište nám na{" "}
+          <a href={EMAIL_HREF} className="underline">
+            {EMAIL}
+          </a>
+          .
+        </p>
+      )}
       <button
         type="submit"
         disabled={status === "sending"}
         className="cursor-pointer self-start rounded-lg border-0 bg-accent px-8 py-3.5 font-sans text-sm font-semibold text-white transition duration-200 hover:bg-accent-lt disabled:cursor-wait disabled:opacity-70 max-sm:w-full"
       >
-        {status === "sending" ? t.contact.sending : t.contact.submit}
+        {status === "sending" ? t.contact.sending : emailOnly ? "Připravit e-mail" : t.contact.submit}
       </button>
       <p className="-mt-1 text-xs leading-normal text-soft">{t.contact.underButton}</p>
     </form>

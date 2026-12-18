@@ -7,13 +7,17 @@ import { Reveal } from "@/components/Reveal";
 import { SectionHeader } from "@/components/SectionHeader";
 import {
   apartmentsMeta,
+  czk,
+  ratesFor,
+  previewPath,
+  ctaPrimary,
   FEATURED_GALLERY_COUNT,
   getApartmentPhotos,
   getDict,
   type GalleryImage,
 } from "@/lib/content";
 import { withBase } from "@/lib/paths";
-import type { Locale } from "@/lib/site";
+import { routes, type Locale } from "@/lib/site";
 
 export function Apartments({ locale }: { locale: Locale }) {
   const t = getDict(locale);
@@ -42,19 +46,25 @@ export function Apartments({ locale }: { locale: Locale }) {
               <article
                 key={apt.id}
                 id={apt.sectionId}
-                className="scroll-mt-[calc(var(--nav-h)+24px)]"
+                className="scroll-mt-6"
               >
                 <Reveal>
                   <div className="mb-6 max-w-[40rem] md:mb-8">
-                    <h3 className="m-0 text-[clamp(1.35rem,3vw,1.85rem)] font-bold text-dark">
+                    <h2 className="m-0 text-[clamp(1.35rem,3vw,1.85rem)] font-bold text-dark">
                       {copy.name}
-                    </h3>
+                    </h2>
                     <p className="mt-2 text-sm font-semibold tracking-[0.02em] text-accent">
                       {copy.facts}
                     </p>
                     <p className="mt-3 text-[15px] leading-[1.75] text-pretty text-mid">
                       {copy.text}
                     </p>
+                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                      <strong>{czk(ratesFor(apt.id).price)} za noc</strong>
+                      <a className={ctaPrimary} href={withBase(`${routes.home}?apartman=${apt.id}#poptavka`)}>
+                        Poptat apartmán {apt.id}
+                      </a>
+                    </div>
                   </div>
 
                   <ul className="grid list-none grid-cols-2 auto-rows-[140px] gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[210px]">
@@ -72,11 +82,11 @@ export function Apartments({ locale }: { locale: Locale }) {
                             className="group relative block size-full cursor-pointer overflow-hidden rounded-xl border border-line bg-dark/10 p-0 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
                           >
                             <Image
-                              src={withBase(image.src)}
+                              src={withBase(previewPath(image.src))}
                               alt={image.alt}
                               width={image.width}
                               height={image.height}
-                              loading="lazy"
+                              loading={index === 0 && isHeroTile ? "eager" : "lazy"}
                               sizes={
                                 isHeroTile
                                   ? "(min-width: 1024px) 570px, 94vw"
@@ -93,7 +103,7 @@ export function Apartments({ locale }: { locale: Locale }) {
                   {allImages.length > FEATURED_GALLERY_COUNT ? (
                     <button
                       type="button"
-                      onClick={() => setLightbox({ images: allImages, start: 0 })}
+                      onClick={() => setLightbox({ images: allImages, start: FEATURED_GALLERY_COUNT })}
                       className="mt-6 cursor-pointer border-0 bg-transparent p-0 text-[15px] font-semibold text-accent underline-offset-2 transition hover:text-accent-lt hover:underline"
                     >
                       {t.apartments.showAll}

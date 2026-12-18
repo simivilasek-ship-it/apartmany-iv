@@ -13,7 +13,9 @@ export function Reveal({
 
   useEffect(() => {
     const el = ref.current;
-    if (!el) return;
+    if (!el || !("IntersectionObserver" in window)) return;
+    if (el.getBoundingClientRect().top < window.innerHeight) return;
+    el.classList.add("pending");
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

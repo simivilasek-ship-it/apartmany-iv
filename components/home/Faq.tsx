@@ -13,7 +13,7 @@ export function Faq({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.faq}
-      className="scroll-mt-[calc(var(--nav-h)+24px)] overflow-x-hidden border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
+      className="scroll-mt-6 overflow-x-hidden border-t border-line bg-bg py-16 md:py-20 lg:py-[100px]"
     >
       <div className="mx-auto max-w-[820px] px-6">
         <SectionHeader align="left" title={t.faq.title} subtitle={t.faq.subtitle} />

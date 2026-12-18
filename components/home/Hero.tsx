@@ -2,26 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { getDict, getHeroPhoto } from "@/lib/content";
 import { withBase } from "@/lib/paths";
-import { routes, sectionHref, type Locale } from "@/lib/site";
+import { routes, type Locale } from "@/lib/site";
 
 export function Hero({ locale }: { locale: Locale }) {
   const t = getDict(locale);
   const photoDesktop = getHeroPhoto(locale, "desktop");
-  const photoMobile = getHeroPhoto(locale, "mobile");
-
   return (
     <section className="hero" aria-labelledby="hero-heading">
       <div className="hero-media" aria-hidden="true">
-        <Image
-          src={withBase(photoMobile.src)}
-          alt=""
-          width={photoMobile.width}
-          height={photoMobile.height}
-          preload
-          fetchPriority="high"
-          sizes="100vw"
-          className="hero-photo hero-photo--mobile"
-        />
         <Image
           src={withBase(photoDesktop.src)}
           alt=""
@@ -29,8 +17,8 @@ export function Hero({ locale }: { locale: Locale }) {
           height={photoDesktop.height}
           preload
           fetchPriority="high"
-          sizes="50vw"
-          className="hero-photo hero-photo--desktop"
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className="hero-photo"
         />
       </div>
 
@@ -41,10 +29,10 @@ export function Hero({ locale }: { locale: Locale }) {
           <p className="hero-sub">{t.hero.subtitle}</p>
 
           <div className="hero-actions">
-            <Link href={sectionHref("contact")} className="hero-btn hero-btn-solid">
+            <Link href={`${routes.home}#poptavka`} className="hero-btn hero-btn-solid">
               {t.hero.ctaPrimary}
             </Link>
-            <Link href={`${routes.home}#poptavka`} className="hero-btn hero-btn-call">
+            <Link href="#apartmany" className="hero-btn hero-btn-call">
               {t.hero.ctaSecondary}
             </Link>
           </div>

@@ -4,6 +4,7 @@ import { SectionHeader } from "@/components/SectionHeader";
 import {
   ADDRESS_FULL,
   getDict,
+  previewPath,
   getSurroundingsPhotos,
   GOOGLE_MAPS_EMBED,
   GOOGLE_MAPS_LINK,
@@ -18,7 +19,7 @@ export function Surroundings({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.surroundings}
-      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg-alt py-16 pb-32 md:py-20 md:pb-20 lg:py-[100px] lg:pb-[100px]"
+      className="scroll-mt-6 border-t border-line bg-bg-alt py-16 pb-32 md:py-20 md:pb-20 lg:py-[100px] lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <SectionHeader
@@ -59,20 +60,20 @@ export function Surroundings({ locale }: { locale: Locale }) {
             {photos.length > 0 ? (
               <div className="mt-8 grid grid-cols-2 gap-3">
                 {photos.map((photo) => (
-                  <div
-                    key={photo.src}
-                    className="relative aspect-[4/3] overflow-hidden rounded-xl border border-line"
-                  >
-                    <Image
-                      src={withBase(photo.src)}
-                      alt={photo.alt}
-                      width={photo.width}
-                      height={photo.height}
-                      loading="lazy"
-                      sizes="(min-width: 1024px) 280px, 46vw"
-                      className="size-full object-cover"
-                    />
-                  </div>
+                  <figure key={photo.src}>
+                    <div className="aspect-[4/3] overflow-hidden rounded-xl border border-line">
+                      <Image
+                        src={withBase(previewPath(photo.src))}
+                        alt={photo.alt}
+                        width={photo.width}
+                        height={photo.height}
+                        loading="lazy"
+                        sizes="(min-width: 1024px) 280px, 46vw"
+                        className="size-full object-cover"
+                      />
+                    </div>
+                    <figcaption className="mt-2 text-sm text-mid">{photo.alt}</figcaption>
+                  </figure>
                 ))}
               </div>
             ) : null}

@@ -32,7 +32,7 @@ function ReviewCard({
     <figure className="review-card flex h-full flex-col rounded-[14px] border border-line bg-bg px-5 py-6 sm:px-6 sm:py-7">
       <blockquote
         className={`m-0 flex-1 text-[15px] leading-[1.7] text-mid ${
-          expanded ? "" : "line-clamp-5 min-h-[7.5rem]"
+          expanded || !needsTruncate ? "" : "line-clamp-5 min-h-[7.5rem]"
         }`}
       >
         „{text}“
@@ -40,6 +40,7 @@ function ReviewCard({
       {needsTruncate ? (
         <button
           type="button"
+          aria-expanded={expanded}
           onClick={() => setExpanded((value) => !value)}
           className="mt-3 self-start border-0 bg-transparent p-0 text-sm font-semibold text-accent cursor-pointer hover:text-accent-lt"
         >
@@ -67,7 +68,7 @@ export function Reviews({ locale }: { locale: Locale }) {
   return (
     <section
       id="recenze"
-      className="scroll-mt-[calc(var(--nav-h)+12px)] border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
+      className="scroll-mt-3 border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between md:mb-12">

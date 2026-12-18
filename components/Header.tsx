@@ -17,6 +17,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
     { href: routes.apartments, id: "apartmany", label: t.nav.apartments },
     { href: sectionHref("pricing"), id: "cenik", label: t.nav.pricing },
     { href: sectionHref("surroundings"), id: "okoli", label: t.nav.surroundings },
+    { href: `${routes.home}#recenze`, id: "recenze", label: "Recenze" },
     { href: sectionHref("faq"), id: "faq", label: t.nav.rules },
     { href: sectionHref("contact"), id: "kontakt", label: t.nav.contact },
   ];
@@ -104,7 +105,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
 
           <li>
             <Link
-              href={sectionHref("contact")}
+              href={`${routes.home}#poptavka`}
               onClick={() => setOpen(false)}
               className="nav-cta ml-2 inline-flex items-center gap-2 rounded-lg bg-accent px-4 py-[9px] text-sm font-semibold text-white! no-underline transition duration-200 hover:-translate-y-px hover:bg-accent-lt xl:px-5"
             >

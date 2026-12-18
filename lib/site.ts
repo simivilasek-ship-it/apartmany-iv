@@ -43,6 +43,7 @@ export function buildPageMetadata(
     title,
     description,
     applicationName: SITE_NAME,
+    icons: { icon: "/icon.svg" },
     alternates: {
       canonical: path,
     },

@@ -10,7 +10,6 @@ import {
   EMAIL,
   EMAIL_HREF,
   getDict,
-  GOOGLE_MAPS_EMBED,
   GOOGLE_MAPS_LINK,
   HAS_EMAIL,
   HAS_PHONE,
@@ -42,7 +41,7 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.contact}
-      className="scroll-mt-[calc(var(--nav-h)+24px)] border-t border-line bg-bg pt-16 pb-28 md:pt-20 md:pb-20 lg:pt-[100px] lg:pb-[100px]"
+      className="scroll-mt-6 border-t border-line bg-bg pt-16 pb-28 md:pt-20 md:pb-20 lg:pt-[100px] lg:pb-[100px]"
     >
       <div className="mx-auto max-w-[1200px] px-6">
         <Reveal className="mb-12 max-w-[40rem] md:mb-16">
@@ -51,17 +50,18 @@ export function Contact({ locale }: { locale: Locale }) {
           </h2>
           <p className="mt-4 text-[15px] leading-[1.8] text-mid">{t.booking.subtitle}</p>
           <div className="mt-7 flex flex-wrap gap-3">
+            <a href="#poptavka" className={ctaPrimary}>
+              {t.booking.inquiryCta}
+            </a>
             <a
               href={BOOKING_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className={ctaPrimary}
+              className={ctaAccentOutline}
             >
               {t.booking.bookingCta}
             </a>
-            <a href="#poptavka" className={ctaAccentOutline}>
-              {t.booking.inquiryCta}
-            </a>
+
           </div>
         </Reveal>
 
@@ -94,9 +94,6 @@ export function Contact({ locale }: { locale: Locale }) {
                     {t.contact.phonePlaceholder}
                   </p>
                 )}
-                <p className="mt-3 max-md:pr-14 text-[15px] leading-[1.8] text-pretty text-mid">
-                  {t.contact.bestPriceNote}
-                </p>
               </div>
 
               {HAS_WHATSAPP ? (
@@ -129,16 +126,6 @@ export function Contact({ locale }: { locale: Locale }) {
               </ContactLine>
             </div>
 
-            <div className="mt-8 overflow-hidden rounded-xl border border-line bg-card shadow-[0_2px_8px_rgba(36,39,43,0.07)]">
-              <iframe
-                title={t.surroundings.mapTitle}
-                src={GOOGLE_MAPS_EMBED}
-                className="block h-[240px] w-full border-0 sm:h-[280px] lg:h-[320px]"
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                allowFullScreen
-              />
-            </div>
             <a
               href={GOOGLE_MAPS_LINK}
               target="_blank"
@@ -149,7 +136,7 @@ export function Contact({ locale }: { locale: Locale }) {
             </a>
           </div>
 
-          <div id="poptavka" className="scroll-mt-[calc(var(--nav-h)+12px)]">
+          <div id="poptavka" className="scroll-mt-3">
             <ContactForm locale={locale} />
           </div>
         </Reveal>

@@ -33,7 +33,7 @@ export function SiteChrome({
         {children}
       </main>
       <Footer locale={locale} />
-      <FabCall locale={locale} />
+      <FabCall key={page} locale={locale} page={page} />
     </>
   );
 }
