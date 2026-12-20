@@ -453,7 +453,7 @@ export const imageSizes: Record<string, [number, number]> = {
   ],
   "/photos/apt4/apt4-29.jpg": [
     1000,
-    750
+    680
   ],
   "/photos/apt4/apt4-30.jpg": [
     1141,

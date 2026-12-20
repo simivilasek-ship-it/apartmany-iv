@@ -20,16 +20,10 @@ import {
 } from "@/lib/content";
 import { sectionIds, type Locale } from "@/lib/site";
 
-function ContactLine({
-  label,
-  children,
-}: {
-  label: string;
-  children: ReactNode;
-}) {
+function ContactLine({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div>
-      <p className="m-0 text-[11px] font-semibold tracking-[1px] text-soft uppercase">{label}</p>
+      <p className="m-0 text-[11px] font-semibold tracking-[1px] text-mid uppercase">{label}</p>
       <div className="mt-1.5 text-[15px] leading-snug font-semibold text-dark">{children}</div>
     </div>
   );
@@ -41,45 +35,33 @@ export function Contact({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.contact}
-      className="scroll-mt-6 border-t border-line bg-bg pt-16 pb-28 md:pt-20 md:pb-20 lg:pt-[100px] lg:pb-[100px]"
+      className="scroll-mt-6 border-t border-line bg-bg py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
-        <Reveal className="mb-12 max-w-[40rem] md:mb-16">
-          <h2 className="m-0 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold text-dark">
-            {t.booking.title}
-          </h2>
-          <p className="mt-4 text-[15px] leading-[1.8] text-mid">{t.booking.subtitle}</p>
-          <div className="mt-7 flex flex-wrap gap-3">
-            <a href="#poptavka" className={ctaPrimary}>
-              {t.booking.inquiryCta}
-            </a>
-            <a
-              href={BOOKING_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={ctaAccentOutline}
-            >
-              {t.booking.bookingCta}
-            </a>
-
-          </div>
-        </Reveal>
-
-        <Reveal className="grid grid-cols-1 items-start gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-[64px]">
-          <div>
-            <p className="mb-3 block text-[11px] font-semibold tracking-[0.08em] text-soft uppercase">
-              {t.contact.eyebrow}
-            </p>
-            <h2 className="mb-6 text-[clamp(1.75rem,5vw,2.6rem)] leading-[1.15] font-bold">
-              {t.contact.title}
-            </h2>
-            <p className="mb-8 text-[15px] leading-[1.8] text-pretty text-mid">
-              {t.contact.subtitle}
-            </p>
-
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+        <Reveal className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+          <div className="min-w-0">
+            <div className="mb-8 max-w-[40rem] border-b border-line pb-8">
+              <h2 className="m-0 text-[clamp(2rem,4vw,2.875rem)] leading-[1.15] font-semibold tracking-[-0.03em] text-dark">
+                {t.booking.title}
+              </h2>
+              <p className="mt-4 text-[15px] leading-[1.8] text-mid">{t.booking.subtitle}</p>
+              <div className="mt-7 flex flex-wrap gap-3">
+                <a href="#poptavka" className={`${ctaPrimary} lg:hidden`}>
+                  {t.booking.inquiryCta}
+                </a>
+                <a
+                  href={BOOKING_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={ctaAccentOutline}
+                >
+                  {t.booking.bookingCta}
+                </a>
+              </div>
+            </div>
             <div className="flex flex-col gap-5">
               <div>
-                <p className="m-0 text-[11px] font-semibold tracking-[1px] text-soft uppercase">
+                <p className="m-0 text-[11px] font-semibold tracking-[1px] text-mid uppercase">
                   {t.contact.phonePrimary}
                 </p>
                 {HAS_PHONE ? (
@@ -90,7 +72,7 @@ export function Contact({ locale }: { locale: Locale }) {
                     {PHONE_LABEL}
                   </a>
                 ) : (
-                  <p className="mt-1.5 text-[22px] leading-tight font-semibold text-soft">
+                  <p className="mt-1.5 text-[22px] leading-tight font-semibold text-mid">
                     {t.contact.phonePlaceholder}
                   </p>
                 )}
@@ -117,7 +99,7 @@ export function Contact({ locale }: { locale: Locale }) {
                     {EMAIL}
                   </a>
                 ) : (
-                  <span className="break-all text-soft">{t.contact.emailPlaceholder}</span>
+                  <span className="break-all text-mid">{t.contact.emailPlaceholder}</span>
                 )}
               </ContactLine>
 
@@ -136,7 +118,7 @@ export function Contact({ locale }: { locale: Locale }) {
             </a>
           </div>
 
-          <div id="poptavka" className="scroll-mt-3">
+          <div id="poptavka" className="min-w-0 scroll-mt-3">
             <ContactForm locale={locale} />
           </div>
         </Reveal>

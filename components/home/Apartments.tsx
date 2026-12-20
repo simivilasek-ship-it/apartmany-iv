@@ -21,13 +21,11 @@ import { routes, type Locale } from "@/lib/site";
 
 export function Apartments({ locale }: { locale: Locale }) {
   const t = getDict(locale);
-  const [lightbox, setLightbox] = useState<{ images: GalleryImage[]; start: number } | null>(
-    null,
-  );
+  const [lightbox, setLightbox] = useState<{ images: GalleryImage[]; start: number } | null>(null);
 
   return (
-    <section className="border-t border-line bg-bg py-16 pb-28 md:py-20 md:pb-20 lg:py-[100px] lg:pb-[100px]">
-      <div className="mx-auto max-w-[1200px] px-4 sm:px-6">
+    <section className="border-t border-line bg-bg py-14 md:py-18 lg:py-22">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <SectionHeader
           align="left"
           titleAs="h1"
@@ -43,31 +41,30 @@ export function Apartments({ locale }: { locale: Locale }) {
             const featured = allImages.slice(0, FEATURED_GALLERY_COUNT);
 
             return (
-              <article
-                key={apt.id}
-                id={apt.sectionId}
-                className="scroll-mt-6"
-              >
+              <article key={apt.id} id={apt.sectionId} className="scroll-mt-6">
                 <Reveal>
-                  <div className="mb-6 max-w-[40rem] md:mb-8">
+                  <div className="mb-6 grid gap-3 md:mb-8 lg:grid-cols-[1fr_auto] lg:gap-x-16">
                     <h2 className="m-0 text-[clamp(1.35rem,3vw,1.85rem)] font-bold text-dark">
                       {copy.name}
                     </h2>
-                    <p className="mt-2 text-sm font-semibold tracking-[0.02em] text-accent">
+                    <p className="text-sm lg:col-start-1 font-semibold tracking-[0.02em] text-accent">
                       {copy.facts}
                     </p>
-                    <p className="mt-3 text-[15px] leading-[1.75] text-pretty text-mid">
+                    <p className="max-w-[40rem] text-base lg:col-start-1 leading-[1.75] text-pretty text-mid">
                       {copy.text}
                     </p>
-                    <div className="mt-5 flex flex-wrap items-center gap-4">
+                    <div className="flex flex-wrap items-center gap-3 lg:col-start-2 lg:row-start-1 lg:row-span-3 lg:flex-col lg:justify-center">
                       <strong>{czk(ratesFor(apt.id).price)} za noc</strong>
-                      <a className={ctaPrimary} href={withBase(`${routes.home}?apartman=${apt.id}#poptavka`)}>
+                      <a
+                        className={ctaPrimary}
+                        href={withBase(`${routes.home}?apartman=${apt.id}#poptavka`)}
+                      >
                         Poptat apartmán {apt.id}
                       </a>
                     </div>
                   </div>
 
-                  <ul className="grid list-none grid-cols-2 auto-rows-[140px] gap-3 sm:auto-rows-[190px] sm:gap-4 lg:grid-cols-4 lg:auto-rows-[210px]">
+                  <ul className="grid list-none grid-cols-2 auto-rows-[min(34vw,220px)] gap-2 sm:gap-4 lg:grid-cols-4 lg:auto-rows-[min(18vw,210px)]">
                     {featured.map((image, photoIndex) => {
                       const isHeroTile = photoIndex === 0;
                       return (
@@ -116,16 +113,18 @@ export function Apartments({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <Lightbox
-        images={lightbox?.images ?? []}
-        start={lightbox ? lightbox.start : null}
-        onClose={() => setLightbox(null)}
-        labels={{
-          close: t.apartments.close,
-          prev: t.apartments.prev,
-          next: t.apartments.next,
-        }}
-      />
+      {lightbox && (
+        <Lightbox
+          images={lightbox.images}
+          start={lightbox.start}
+          onClose={() => setLightbox(null)}
+          labels={{
+            close: t.apartments.close,
+            prev: t.apartments.prev,
+            next: t.apartments.next,
+          }}
+        />
+      )}
     </section>
   );
 }

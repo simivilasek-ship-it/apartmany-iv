@@ -31,7 +31,7 @@ function ReviewCard({
   return (
     <figure className="review-card flex h-full flex-col rounded-[14px] border border-line bg-bg px-5 py-6 sm:px-6 sm:py-7">
       <blockquote
-        className={`m-0 flex-1 text-[15px] leading-[1.7] text-mid ${
+        className={`m-0 flex-1 text-base leading-[1.7] text-mid ${
           expanded || !needsTruncate ? "" : "line-clamp-5 min-h-[7.5rem]"
         }`}
       >
@@ -51,7 +51,7 @@ function ReviewCard({
       )}
       <figcaption className="mt-5 border-t border-line pt-4">
         <p className="m-0 text-[15px] font-semibold text-dark">{name}</p>
-        <p className="m-0 mt-1 text-[13px] text-soft">
+        <p className="m-0 mt-1 text-[13px] text-mid">
           {country} · {source}
         </p>
       </figcaption>
@@ -68,17 +68,17 @@ export function Reviews({ locale }: { locale: Locale }) {
   return (
     <section
       id="recenze"
-      className="scroll-mt-3 border-t border-line bg-bg-alt py-16 md:py-20 lg:py-[100px]"
+      className="scroll-mt-3 border-t border-line bg-bg-alt py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
-        <div className="mb-8 flex flex-col gap-6 sm:mb-10 sm:flex-row sm:items-end sm:justify-between md:mb-12">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+        <div className="mb-7 flex items-start justify-between gap-3 sm:mb-10 sm:items-end">
           <SectionHeader
             align="left"
             title={t.reviews.title}
             subtitle={t.reviews.subtitle}
             className="!mb-0"
           />
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-3">
             <button
               type="button"
               className={`${prevClass} review-nav`}

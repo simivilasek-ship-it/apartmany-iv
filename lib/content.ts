@@ -1,5 +1,5 @@
 import { imageSize } from "@/lib/image-sizes";
-import { SITE_NAME, SITE_URL, routes, sectionHref, type Locale } from "@/lib/site";
+import { AGE_LABEL, MIN_GUEST_AGE, SITE_NAME, SITE_URL, routes, sectionHref, type Locale } from "@/lib/site";
 
 /* ---------------------------------------------------------------------------
  *  Kontakty a zakladni udaje
@@ -34,12 +34,10 @@ export const APARTMENT_COUNT = 4;
 export const MAX_GUESTS = 3;
 export const MIN_NIGHTS = 1;
 export const PETS_ALLOWED = false;
-export const ADULTS_ONLY = true;
 export const STAY_FEE_CZK = 35;
 export const CHECK_IN = "15:00–21:00";
 export const CHECK_OUT = "do 11:00";
 export const QUIET_HOURS = "22:00-07:00";
-export const MIN_GUEST_AGE = 18;
 
 /** Booking.com guest score (stav k 2026). */
 export const BOOKING_SCORE = "9.9";
@@ -55,10 +53,10 @@ export function whatsappHref(locale: Locale): string {
 }
 
 export const ctaPrimary =
-  "box-border inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-transparent bg-accent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-white no-underline transition duration-200 hover:bg-accent-lt max-md:w-full";
+  "box-border inline-flex min-h-12 items-center justify-center text-center rounded-lg border-2 border-transparent bg-accent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-white no-underline transition duration-200 hover:bg-accent-lt max-md:w-full";
 
 export const ctaAccentOutline =
-  "box-border inline-flex min-h-12 items-center justify-center whitespace-nowrap rounded-lg border-2 border-accent bg-transparent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-accent no-underline transition duration-200 hover:bg-accent hover:text-white max-md:w-full";
+  "box-border inline-flex min-h-12 items-center justify-center text-center rounded-lg border-2 border-accent bg-transparent px-8 py-3.5 text-[15px] leading-none font-semibold tracking-[0.2px] text-accent no-underline transition duration-200 hover:bg-accent hover:text-white max-md:w-full";
 
 /* ---------------------------------------------------------------------------
  *  Fotografie
@@ -101,7 +99,7 @@ const galleries: Record<ApartmentDef["id"], [number, string][]> = {
     [5, "Koupelna se sprchou"], [22, "Kuchyňská linka"],
     [20, "Pohovka u okna"], [12, "Jídelní stůl a televize"],
     [3, "Předsíň s věšákem"], [15, "Pračka"],
-    [29, "Posezení u prosklených dveří"], [24, "Umyvadlo a zrcadlo"],
+    [29, "Šedá pohovka s červenými polštáři u prosklených dveří"], [24, "Umyvadlo a zrcadlo"],
     [7, "Kuchyňský kout s lednicí"], [2, "Vstup do domu"],
   ],
 };
@@ -135,7 +133,7 @@ export function getHeroPhoto(
   const [width, height] = imageSize(src);
   return {
     src,
-    alt: "Apartmány I&V – Adults Only, Plzeň-Bolevec",
+    alt: `Apartmány I&V – ubytování ${AGE_LABEL} v Plzni na Bolevci`,
     width,
     height,
   };
@@ -160,15 +158,14 @@ export type ApartmentDef = {
   id: 1 | 2 | 3 | 4;
   sectionId: string;
   areaM2: number;
-  capacity: string;
-  couplesOnly: boolean;
+  capacity: 2 | 3;
 };
 
 export const apartmentsMeta: ApartmentDef[] = [
-  { id: 1, sectionId: "apartman-1", areaM2: 41, capacity: "2+1", couplesOnly: false },
-  { id: 2, sectionId: "apartman-2", areaM2: 41, capacity: "2+1", couplesOnly: false },
-  { id: 3, sectionId: "apartman-3", areaM2: 65, capacity: "2", couplesOnly: true },
-  { id: 4, sectionId: "apartman-4", areaM2: 46, capacity: "2", couplesOnly: true },
+  { id: 1, sectionId: "apartman-1", areaM2: 41, capacity: 3 },
+  { id: 2, sectionId: "apartman-2", areaM2: 41, capacity: 3 },
+  { id: 3, sectionId: "apartman-3", areaM2: 65, capacity: 2 },
+  { id: 4, sectionId: "apartman-4", areaM2: 46, capacity: 2 },
 ];
 
 /** Co je v ceně. */
@@ -200,7 +197,7 @@ export function czk(amount: number) {
 export const faqItems: { q: string; a: string }[] = [
   {
     q: "Jsou apartmány vhodné pro děti?",
-    a: "Ubytováváme pouze hosty od 18 let.",
+    a: `Ubytováváme dospělé a mládež od ${MIN_GUEST_AGE} let.`,
   },
   {
     q: "Jsou povolená zvířata?",
@@ -208,7 +205,7 @@ export const faqItems: { q: string; a: string }[] = [
   },
   {
     q: "Kolik osob se vejde do apartmánů?",
-    a: "V apartmánech 1 a 2 se vyspí až tři dospělí. Apartmány 3 a 4 jsou jen pro páry a nemají přistýlku.",
+    a: `V apartmánech 1 a 2 se vyspí až tři osoby (${AGE_LABEL}). Apartmány 3 a 4 jsou pro dvě osoby (${AGE_LABEL}) a nemají přistýlku.`,
   },
   {
     q: "Jak daleko je pláž?",
@@ -233,31 +230,30 @@ export const faqItems: { q: string; a: string }[] = [
  * ------------------------------------------------------------------------- */
 export const heroCopy = {
   cs: {
-    brand: "Klid pro dva u Boleveckého rybníka",
-    adultsOnly: "ADULTS ONLY · PLZEŇ-BOLEVEC",
-    title: "Klid pro dva u Boleveckého rybníka",
+    brand: "Klid pro dva u Boleveckého rybníka",
+    kicker: `UBYTOVÁNÍ ${AGE_LABEL} · PLZEŇ-BOLEVEC`,
+    title: "Klid pro dva u Boleveckého rybníka",
     subtitle:
-      "Čtyři apartmány jen pro dospělé. Z každého vyjdete na vlastní terasu a na pláž dojdete za deset minut.",
+      `Čtyři apartmány pro dospělé a mládež od ${MIN_GUEST_AGE} let (bez domácích mazlíčků). Na pláž dojdete za deset minut.`,
     ctaPrimary: "Poptat termín",
     ctaSecondary: "Vybrat apartmán",
-    facts: [`${BOOKING_SCORE.replace(".", ",")} na Booking.com`, "Parkování zdarma", "Wi-Fi"],
   },
   en: {
     brand: "A quiet escape for two by Bolevec Pond",
-    adultsOnly: "ADULTS ONLY · PLZEŇ-BOLEVEC",
+    kicker: `ACCOMMODATION ${AGE_LABEL} · PLZEŇ-BOLEVEC`,
     title: "A quiet escape for two by Bolevec Pond",
     subtitle:
-      "Modern apartments for adults only. Peaceful, with a private terrace and just minutes from the water.",
+      `Four apartments for guests aged ${MIN_GUEST_AGE} and over, each with a private terrace. No pets.`,
     ctaPrimary: "Check availability",
     ctaSecondary: "Send an enquiry",
     facts: ["9.9 on Booking.com", "Private terrace", "Plzeň-Bolevec"],
   },
   de: {
     brand: "Ruhe zu zweit am Bolevecký-Teich",
-    adultsOnly: "ADULTS ONLY · PLZEŇ-BOLEVEC",
+    kicker: `UNTERKUNFT ${AGE_LABEL} · PLZEŇ-BOLEVEC`,
     title: "Ruhe zu zweit am Bolevecký-Teich",
     subtitle:
-      "Moderne Apartments nur für Erwachsene. Ruhig, mit eigener Terrasse und nur wenige Minuten vom Wasser entfernt.",
+      `Vier Apartments für Gäste ab ${MIN_GUEST_AGE} Jahren, jeweils mit eigener Terrasse. Keine Haustiere.`,
     ctaPrimary: "Termine prüfen",
     ctaSecondary: "Anfrage senden",
     facts: ["9.9 auf Booking.com", "Eigene Terrasse", "Plzeň-Bolevec"],
@@ -269,23 +265,23 @@ export const heroCopy = {
  * ------------------------------------------------------------------------- */
 const cs = {
   meta: {
-    title: "Apartmány I&V | Ubytování u Boleveckého rybníka v Plzni",
-    description: "Čtyři apartmány jen pro dospělé v Plzni na Bolevci. Každý má vlastní terasu a kuchyňku. Parkování v areálu je zdarma, na pláž dojdete za 10 minut.",
-    apartmentsTitle: "Apartmány v Plzni na Bolevci | Fotky a ceny | Apartmány I&V",
-    apartmentsDescription: "Porovnejte čtyři apartmány u Velkého Boleveckého rybníka. Prohlédněte si pokoje a terasy, zjistěte cenu za noc a pošlete nám termín pobytu.",
-    surroundingsTitle: "Okolí | Apartmány I&V – Adults Only",
+    title: `Apartmány I&V | Ubytování ${AGE_LABEL} u Boleveckého rybníka v Plzni`,
+    description: `Čtyři apartmány v Plzni na Bolevci pro dospělé a mládež od ${MIN_GUEST_AGE} let, bez domácích mazlíčků. Vlastní terasa, kuchyňka a parkování zdarma.`,
+    apartmentsTitle: `Apartmány I&V ${AGE_LABEL} v Plzni na Bolevci | Fotky a ceny`,
+    apartmentsDescription: `Fotky a ceny čtyř apartmánů u Velkého Boleveckého rybníka v Plzni. Ubytování pro dvě až tři osoby od ${MIN_GUEST_AGE} let, bez domácích mazlíčků.`,
+    surroundingsTitle: `Okolí | Apartmány I&V ${AGE_LABEL}`,
     surroundingsDescription:
       "Plzeň-Bolevec u Boleváku: pláže, restaurace a příroda v docházkové vzdálenosti, centrum do 10 minut.",
-    pricingTitle: "Ceník | Apartmány I&V – Adults Only",
+    pricingTitle: `Ceník | Apartmány I&V ${AGE_LABEL}`,
     pricingDescription:
       "Aktuální ceny podle termínu najdete na Booking.com. Wi‑Fi a soukromé parkování jsou v ceně.",
-    rulesTitle: "Pravidla a FAQ | Apartmány I&V – Adults Only",
+    rulesTitle: `Pravidla a FAQ | Apartmány I&V ${AGE_LABEL}`,
     rulesDescription:
-      "Check-in, Adults Only, nekuřácké apartmány a další podmínky pobytu Apartmány I&V.",
-    bookingTitle: "Rezervace | Apartmány I&V – Adults Only",
+      `Ubytování od ${MIN_GUEST_AGE} let bez domácích mazlíčků. Časy příjezdu a odjezdu a další podmínky pobytu.`,
+    bookingTitle: `Rezervace | Apartmány I&V ${AGE_LABEL}`,
     bookingDescription:
       "Rezervujte na Booking.com, nebo pošlete poptávku. Dostupnost vám potvrdíme.",
-    contactTitle: "Kontakt | Apartmány I&V – Adults Only",
+    contactTitle: `Kontakt | Apartmány I&V ${AGE_LABEL}`,
     contactDescription: "Napište termín a počet osob. Ozveme se co nejdříve.",
     privacyTitle: "Ochrana osobních údajů | Apartmány I&V",
     privacyDescription: "Informace o zpracování osobních údajů pro poptávku ubytování Apartmány I&V.",
@@ -304,14 +300,15 @@ const cs = {
   },
   hero: heroCopy.cs,
   highlights: {
+    age: `Dospělí a mládež ${AGE_LABEL}`,
     ratingLabel: "Booking.com",
     ratingValue: BOOKING_SCORE.replace(".", ","),
     ratingMeta: `${BOOKING_REVIEW_COUNT} hodnocení`,
     items: [
-      "Bezplatné Wi‑Fi",
-      "Soukromé parkování",
-      "Adults Only 18+",
-      "Nekuřácké apartmány",
+      "Vlastní terasa",
+      "Parkování zdarma",
+      "Vybavená kuchyňka",
+      "Wi-Fi zdarma",
     ],
   },
   reviews: {
@@ -363,7 +360,7 @@ const cs = {
   },
   apartments: {
     title: "Apartmány",
-    subtitle: "Každý apartmán má vlastní terasu, kuchyňku a koupelnu. V jedničce i dvojce se vyspí až tři dospělí. Trojka a čtyřka jsou jen pro páry.",
+    subtitle: `Každý apartmán má vlastní terasu, kuchyňku a koupelnu. V jedničce i dvojce se vyspí až tři osoby (${AGE_LABEL}). Trojka a čtyřka jsou pro dvě osoby (${AGE_LABEL}).`,
     showAll: "Další fotografie",
     close: "Zavřít",
     prev: "Předchozí fotografie",
@@ -372,22 +369,22 @@ const cs = {
     items: [
       {
         name: "Apartmán 1",
-        facts: "Přízemí · 41 m² · až 3 dospělí",
+        facts: `Přízemí · 41 m² · až 3 osoby (${AGE_LABEL})`,
         text: "Od auta to máte jen pár kroků k vlastnímu vchodu. Kromě široké manželské postele je tu i rozkládací pohovka pro třetího hosta.",
       },
       {
         name: "Apartmán 2",
-        facts: "Přízemí · 41 m² · až 3 dospělí",
+        facts: `Přízemí · 41 m² · až 3 osoby (${AGE_LABEL})`,
         text: "Z obývacího pokoje vyjdete rovnou na terasu s výhledem na louku. V ložnici je manželská postel, třetímu hostu připravíme přistýlku.",
       },
       {
         name: "Apartmán 3 Deluxe",
-        facts: "65 m² · pouze pro páry",
+        facts: `65 m² · pro 2 osoby (${AGE_LABEL})`,
         text: "Náš největší apartmán má samostatnou ložnici a prostorný obývací pokoj. Od podzimu do jara je z teras vidět na rybník.",
       },
       {
         name: "Apartmán 4",
-        facts: "46 m² · pouze pro páry",
+        facts: `46 m² · pro 2 osoby (${AGE_LABEL})`,
         text: "U okna si můžete sednout ke kávě a za teplého počasí ji vzít ven na terasu. Od podzimu do jara odtud uvidíte až na Bolevák.",
       },
     ],
@@ -424,7 +421,7 @@ const cs = {
     title: "Domovní řád",
     subtitle: "Dejte nám prosím předem vědět, v kolik přijedete.",
     items: [
-      `Ubytování je pouze pro dospělé od ${MIN_GUEST_AGE} let.`,
+      `Ubytování je pro dospělé a mládež od ${MIN_GUEST_AGE} let.`,
       `Příjezd ${CHECK_IN}, odjezd ${CHECK_OUT}. Při příjezdu si připravte doklad totožnosti.`,
       "V apartmánech se nekouří.",
       "Domácí mazlíčky u nás bohužel neubytujeme.",
@@ -473,6 +470,7 @@ const cs = {
     guests: "Počet osob *",
     guestsUnit: (n: number) => (n === 1 ? "1 osoba" : n < 5 ? `${n} osoby` : `${n} osob`),
     apartment: "Apartmán",
+    capacityHint: `Pro tři osoby (${AGE_LABEL}) nabízíme apartmány 1 a 2.`,
     apartmentAny: "Bez preference",
     message: "Poznámka",
     messageOptional: "(nepovinná)",
@@ -496,7 +494,7 @@ const cs = {
     },
   },
   footer: {
-    description: "Apartmány I&V – Adults Only. U Velkého rybníka 2339/49, 301 00 Plzeň-Bolevec.",
+    description: `${SITE_NAME} (${AGE_LABEL}, bez domácích mazlíčků)`,
     operator: "Provozovatel",
     privacy: "Ochrana osobních údajů",
     rights: "Všechna práva vyhrazena.",
@@ -577,7 +575,7 @@ export function buildSiteJsonLd(locale: Locale) {
       {
         "@type": "LodgingBusiness",
         "@id": `${SITE_URL}/#lodging`,
-        name: `${SITE_NAME} – Adults Only`,
+        name: SITE_NAME,
         description: t.meta.description,
         url: homeUrl,
         ...(HAS_PHONE ? { telephone: PHONE_LABEL } : {}),
@@ -603,7 +601,7 @@ export function buildSiteJsonLd(locale: Locale) {
           "@id": `${SITE_URL}${routes.apartments}#${apt.sectionId}`,
           name: t.apartments.items[i].name,
           floorSize: { "@type": "QuantitativeValue", value: apt.areaM2, unitCode: "MTK" },
-          occupancy: { "@type": "QuantitativeValue", maxValue: apt.couplesOnly ? 2 : MAX_GUESTS },
+          occupancy: { "@type": "QuantitativeValue", maxValue: apt.capacity },
         })),
         checkinTime: "15:00:00",
         checkoutTime: "11:00:00",

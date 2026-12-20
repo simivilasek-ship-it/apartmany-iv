@@ -1,6 +1,6 @@
 # Apartmány I&V – agent notes
 
-Static Next.js App Router site (Czech only) for **Apartmány I&V – Adults Only**, Plzeň-Bolevec.
+Static Next.js App Router site (Czech only) for **Apartmány I&V (15+, bez domácích mazlíčků)**, Plzeň-Bolevec.
 
 ## Commands
 
@@ -34,7 +34,7 @@ Copy `.env.example` → `.env.local`:
 
 ## Non-negotiables
 
-- Adults Only; no invented prices; phone/email only from `lib/content.ts`
+- Guests aged 15 and over, no pets; no invented prices; phone/email only from `lib/content.ts`
 - Ignore leftover `web/` folder (not part of this app)
 - Domain: `apartmanyiv.cz` (`public/CNAME`, `SITE_URL`)
 

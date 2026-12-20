@@ -19,9 +19,9 @@ export function Surroundings({ locale }: { locale: Locale }) {
   return (
     <section
       id={sectionIds.surroundings}
-      className="scroll-mt-6 border-t border-line bg-bg-alt py-16 pb-32 md:py-20 md:pb-20 lg:py-[100px] lg:pb-[100px]"
+      className="scroll-mt-6 border-t border-line bg-bg-alt py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto max-w-[1200px] px-6">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
         <SectionHeader
           align="left"
           title={t.surroundings.title}
@@ -29,7 +29,7 @@ export function Surroundings({ locale }: { locale: Locale }) {
           className="mb-8 md:mb-12"
         />
 
-        <Reveal className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
+        <Reveal className="grid grid-cols-1 items-stretch gap-8 lg:grid-cols-[1fr_1.1fr] lg:gap-14">
           <div>
             <ul className="m-0 flex list-none flex-col gap-3 p-0">
               {t.surroundings.points.map((point) => (
@@ -43,7 +43,7 @@ export function Surroundings({ locale }: { locale: Locale }) {
             </ul>
 
             <div className="mt-8">
-              <p className="m-0 text-[11px] font-semibold tracking-[1px] text-soft uppercase">
+              <p className="m-0 text-[11px] font-semibold tracking-[1px] text-mid uppercase">
                 {t.surroundings.addressLabel}
               </p>
               <p className="mt-2 text-[15px] font-semibold text-dark">{ADDRESS_FULL}</p>
@@ -83,7 +83,7 @@ export function Surroundings({ locale }: { locale: Locale }) {
             <iframe
               title={t.surroundings.mapTitle}
               src={GOOGLE_MAPS_EMBED}
-              className="block h-[320px] w-full border-0 md:h-[420px]"
+              className="block h-[320px] w-full border-0 md:h-[420px] lg:h-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
               allowFullScreen

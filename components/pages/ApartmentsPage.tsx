@@ -1,6 +1,6 @@
 import { Apartments } from "@/components/home/Apartments";
 import { SiteChrome } from "@/components/SiteChrome";
-import { apartmentsMeta, getApartmentPhotos, getDict } from "@/lib/content";
+import { PETS_ALLOWED, apartmentsMeta, getApartmentPhotos, getDict } from "@/lib/content";
 import { apartmentHref, SITE_URL, type Locale } from "@/lib/site";
 
 export function ApartmentsPage({ locale }: { locale: Locale }) {
@@ -19,7 +19,9 @@ export function ApartmentsPage({ locale }: { locale: Locale }) {
           "@id": url,
           url,
           name: t.apartments.items[index].name,
-          description: t.apartments.items[index].text,
+          description: `${t.apartments.items[index].facts}. ${t.apartments.items[index].text}`,
+          petsAllowed: PETS_ALLOWED,
+          occupancy: { "@type": "QuantitativeValue", maxValue: apt.capacity },
           image: getApartmentPhotos(apt.id, locale).map((photo) => SITE_URL + photo.src),
           containedInPlace: { "@id": SITE_URL + "/#lodging" },
         },

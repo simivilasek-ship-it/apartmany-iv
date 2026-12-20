@@ -1,6 +1,6 @@
 # Apartmány I&V
 
-Statický web Apartmány I&V – Adults Only (Plzeň-Bolevec). Next.js App Router, TypeScript, Tailwind CSS 4, export do `out/`.
+Statický web Apartmány I&V (15+, bez domácích mazlíčků) (Plzeň-Bolevec). Next.js App Router, TypeScript, Tailwind CSS 4, export do `out/`.
 
 Produkce: [https://apartmanyiv.cz](https://apartmanyiv.cz). `SITE_URL` je v `lib/site.ts`, doména v `public/CNAME`.
 

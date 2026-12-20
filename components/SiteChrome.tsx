@@ -29,7 +29,7 @@ export function SiteChrome({
         />
       ))}
       <Header locale={locale} page={page} />
-      <main className="pb-[calc(5.5rem+env(safe-area-inset-bottom,0px))] md:pb-0">
+      <main>
         {children}
       </main>
       <Footer locale={locale} />

@@ -28,7 +28,7 @@ function nextDay(iso: string) {
 }
 
 const field =
-  "min-w-0 w-full rounded-lg border border-line bg-bg px-4 py-[13px] font-sans text-base text-ink outline-none transition-[border-color,background-color] duration-200 placeholder:text-soft focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/30 aria-[invalid=true]:border-red-600 md:text-[15px]";
+  "min-h-12 min-w-0 w-full rounded-lg border border-line bg-bg px-4 py-[13px] font-sans text-base text-ink outline-none transition-[border-color,background-color] duration-200 placeholder:text-mid focus:border-accent focus:bg-white focus-visible:ring-2 focus-visible:ring-accent/30 aria-[invalid=true]:border-red-600 lg:text-[15px]";
 const labelClass = "text-[13px] font-semibold tracking-[0.3px] text-dark";
 
 type FieldErrors = Partial<Record<"arrival" | "departure" | "name" | "contact" | "gdpr", string>>;
@@ -59,7 +59,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
   const [departureValue, setDepartureValue] = useState("");
   const [guestCount, setGuestCount] = useState(2);
   const [apartmentId, setApartmentId] = useState("");
-  const options = apartmentsMeta.filter((apt) => !apt.couplesOnly || guestCount === 2);
+  const options = apartmentsMeta.filter((apt) => guestCount <= apt.capacity);
   const selected = options.find((apt) => String(apt.id) === apartmentId);
   const nights = (Date.parse(departureValue) - Date.parse(arrivalValue)) / dayMs;
   const rates = selected && ratesFor(selected.id);
@@ -231,11 +231,11 @@ export function ContactForm({ locale }: { locale: Locale }) {
         }
       }}
       onSubmit={onSubmit}
-      className="relative flex flex-col gap-5 rounded-[14px] border border-line bg-card px-10 py-11 shadow-[0_8px_32px_rgba(36,39,43,0.08)] max-md:px-5 max-md:py-7"
+      className="relative flex flex-col gap-4 rounded-xl border border-line bg-card p-4 sm:gap-5 sm:p-8"
     >
       <div>
-        <h3 className="mb-1 text-xl font-bold text-dark">{t.contact.formTitle}</h3>
-        <p className="text-[13px] text-soft">{t.contact.formRequiredHint}</p>
+        <h3 className="mb-1 text-2xl font-semibold tracking-tight text-dark">{t.contact.formTitle}</h3>
+        <p className="text-[13px] text-mid">{t.contact.formRequiredHint}</p>
       </div>
 
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden="true">
@@ -243,7 +243,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         <input id={`${formId}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor={`${formId}-name`} className={labelClass}>
             {t.contact.name}
@@ -286,7 +286,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+      <div className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2">
         <div className="flex flex-col gap-2">
           <label htmlFor={`${formId}-arrival`} className={labelClass}>
             {t.contact.arrival}
@@ -334,7 +334,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
           ) : null}
         </div>
 
-        <div className="flex flex-col gap-2 sm:col-span-2">
+        <div className="flex min-w-0 flex-col gap-2">
           <label htmlFor={`${formId}-guests`} className={labelClass}>
             {t.contact.guests}
           </label>
@@ -346,7 +346,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
             onChange={(e) => {
               const count = Number(e.target.value);
               setGuestCount(count);
-              if (count !== 2 && selected?.couplesOnly) setApartmentId("");
+              if (selected && count > selected.capacity) setApartmentId("");
             }}
           >
             {Array.from({ length: MAX_GUESTS }, (_, i) => i + 1).map((n) => (
@@ -356,52 +356,54 @@ export function ContactForm({ locale }: { locale: Locale }) {
             ))}
           </select>
         </div>
-      </div>
-
-      <div className="flex flex-col gap-2">
-        <label htmlFor={`${formId}-apartment`} className={labelClass}>
-          {t.contact.apartment}
-        </label>
-        <select
-          id={`${formId}-apartment`}
-          name="apartment"
-          value={apartmentId}
-          onChange={(e) => setApartmentId(e.target.value)}
-          className={field}
-        >
-          <option value="">{t.contact.apartmentAny}</option>
-          {options.map(({ id: n }) => (
-            <option key={n} value={String(n)}>
-              {t.apartments.items[n - 1].name}
-            </option>
-          ))}
-        </select>
-        {guestCount !== 2 && <p className="text-sm text-mid">Apartmány 3 a 4 jsou pouze pro páry.</p>}
-        <div aria-live="polite" className="text-sm text-mid">
-          {nights > 0 &&
-            arrivalValue >= minDate &&
-            (rates ? (
-              <div className="mt-2 rounded-lg bg-bg p-4">
-                <p className="font-semibold text-dark">
-                  Cena za pobyt ({nights} × {czk(rates.price)})
-                </p>
-                <p>
-                  Standardní cena <strong>{czk(nights * rates.price)}</strong>
-                </p>
-                <p>
-                  Nevratná rezervace <strong>{czk(nights * rates.nonRefundable)}</strong>
-                </p>
-                <p className="mt-2">Cena zahrnuje poplatek z pobytu. Volný termín vám potvrdíme.</p>
-              </div>
-            ) : (
-              "Pro výpočet ceny vyberte konkrétní apartmán."
+        <div className="flex min-w-0 flex-col gap-2">
+          <label htmlFor={`${formId}-apartment`} className={labelClass}>
+            {t.contact.apartment}
+          </label>
+          <select
+            id={`${formId}-apartment`}
+            name="apartment"
+            value={apartmentId}
+            onChange={(e) => setApartmentId(e.target.value)}
+            className={field}
+          >
+            <option value="">{t.contact.apartmentAny}</option>
+            {options.map(({ id: n }) => (
+              <option key={n} value={String(n)}>
+                {t.apartments.items[n - 1].name}
+              </option>
             ))}
+          </select>
+        </div>
+        <div className="empty:hidden sm:col-span-2">
+          {options.length < apartmentsMeta.length && <p className="text-sm text-mid">{t.contact.capacityHint}</p>}
+          {nights > 0 && (
+            <div aria-live="polite" className="text-sm text-mid">
+              {arrivalValue >= minDate &&
+                (rates ? (
+                  <div className="mt-2 rounded-lg bg-bg p-4">
+                    <p className="font-semibold text-dark">
+                      Cena za pobyt ({nights} × {czk(rates.price)})
+                    </p>
+                    <p>
+                      Standardní cena <strong>{czk(nights * rates.price)}</strong>
+                    </p>
+                    <p>
+                      Nevratná rezervace <strong>{czk(nights * rates.nonRefundable)}</strong>
+                    </p>
+                    <p className="mt-2">Cena zahrnuje poplatek z pobytu. Volný termín vám potvrdíme.</p>
+                  </div>
+                ) : (
+                  "Pro výpočet ceny vyberte konkrétní apartmán."
+                ))}
+            </div>
+          )}
         </div>
       </div>
 
       <div className="flex flex-col gap-2">
         <label htmlFor={`${formId}-message`} className={labelClass}>
-          {t.contact.message} <span className="font-normal text-soft">{t.contact.messageOptional}</span>
+          {t.contact.message} <span className="font-normal text-mid">{t.contact.messageOptional}</span>
         </label>
         <textarea
           id={`${formId}-message`}
@@ -441,7 +443,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
         </p>
       ) : null}
 
-      <div aria-live="polite" className="min-h-[1.25rem]">
+      <div aria-live="polite" className="empty:hidden">
         {status === "success" ? (
           <p className="text-sm font-medium text-accent">{t.contact.success}</p>
         ) : null}
@@ -472,7 +474,7 @@ export function ContactForm({ locale }: { locale: Locale }) {
       >
         {status === "sending" ? t.contact.sending : emailOnly ? "Připravit e-mail" : t.contact.submit}
       </button>
-      <p className="-mt-1 text-xs leading-normal text-soft">{t.contact.underButton}</p>
+      <p className="-mt-1 text-xs leading-normal text-mid">{t.contact.underButton}</p>
     </form>
   );
 }

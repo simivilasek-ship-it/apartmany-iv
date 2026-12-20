@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 /** Produkce: vlastní doména na GitHub Pages. */
 export const SITE_URL = "https://apartmanyiv.cz";
 export const SITE_NAME = "Apartmány I&V";
+export const MIN_GUEST_AGE = 15;
+export const AGE_LABEL = `${MIN_GUEST_AGE}+`;
 export const SITE_OG_IMAGE = "/photos/hero/hero-01.jpg";
 
 export type Locale = "cs";
@@ -59,7 +61,7 @@ export function buildPageMetadata(
           url: SITE_OG_IMAGE,
           width: 1024,
           height: 818,
-          alt: "Apartmány I&V – Adults Only, Plzeň-Bolevec",
+          alt: `Apartmány I&V – ubytování ${AGE_LABEL} v Plzni na Bolevci`,
         },
       ],
     },

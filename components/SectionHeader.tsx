@@ -26,9 +26,9 @@ export function SectionHeader({
       {eyebrow ? (
         <p className="mb-3 block text-xs font-semibold tracking-[0.08em] text-soft uppercase">{eyebrow}</p>
       ) : null}
-      <TitleTag className="mb-4 text-[clamp(1.75rem,5vw,3rem)] font-bold">{title}</TitleTag>
+      <TitleTag className="mb-3 text-[clamp(2rem,4vw,2.875rem)] font-semibold tracking-[-0.03em] text-balance">{title}</TitleTag>
       {subtitle ? (
-        <p className={`max-w-[560px] text-base leading-[1.75] text-pretty text-mid ${isLeft ? "" : "mx-auto"}`}>
+        <p className={`max-w-[600px] text-base leading-[1.65] md:text-[17px] text-pretty text-mid ${isLeft ? "" : "mx-auto"}`}>
           {subtitle}
         </p>
       ) : null}
