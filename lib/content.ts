@@ -427,6 +427,7 @@ const cs = {
       "Domácí mazlíčky u nás bohužel neubytujeme.",
       `Noční klid je od 22:00 do 7:00.`,
       "Oslavy a rozlučky se svobodou u nás pořádat nelze.",
+      "Prosíme o ohleduplné zacházení s vybavením apartmánů. V případě neodstranitelného znečištění či poškození lůžkovin a textilií (například oleji, voskem apod.) hradí host náklady na jejich vyčištění nebo pořízení nových.",
     ],
   },
   booking: {
