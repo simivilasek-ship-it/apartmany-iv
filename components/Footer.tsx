@@ -30,7 +30,7 @@ export function Footer({ locale }: { locale: Locale }) {
       id="paticka"
       className="bg-dark pt-12 pb-[calc(7rem+env(safe-area-inset-bottom,0px))] text-white/65 md:pb-10"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+      <div className="site-container px-5 sm:px-6">
         <div className="mb-12 grid grid-cols-1 gap-8 md:grid-cols-[1.1fr_auto_auto] md:gap-10 lg:gap-[60px]">
           <div>
             <BrandLogo light className="mb-4" size="sm" />

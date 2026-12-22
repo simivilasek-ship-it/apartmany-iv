@@ -15,7 +15,7 @@ export function Faq({ locale }: { locale: Locale }) {
       id={sectionIds.faq}
       className="scroll-mt-6 overflow-x-hidden border-t border-line bg-bg py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto grid max-w-[1200px] items-start px-5 sm:px-6 lg:grid-cols-[0.85fr_1.6fr] lg:gap-14">
+      <div className="site-container grid items-start px-5 sm:px-6 lg:grid-cols-[0.85fr_1.6fr] lg:gap-14">
         <SectionHeader align="left" title={t.faq.title} subtitle={t.faq.subtitle} />
         <Reveal className="flex max-w-full flex-col border-t border-line">
           {faqItems.map((item, index) => {

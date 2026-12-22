@@ -76,7 +76,7 @@ export function Header({ locale, page }: { locale: Locale; page: PageKey }) {
         }`}
       >
         <nav
-          className="mx-auto flex h-full max-w-[1200px] items-center justify-between gap-4 px-5 sm:px-6"
+          className="site-container flex h-full items-center justify-between gap-4 px-5 sm:px-6"
           onKeyDown={(event) => {
             if (open && event.key === "Escape") {
               setOpen(false);
