@@ -37,7 +37,7 @@ export function Contact({ locale }: { locale: Locale }) {
       id={sectionIds.contact}
       className="scroll-mt-6 border-t border-line bg-bg py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+      <div className="site-container px-5 sm:px-6">
         <Reveal className="grid grid-cols-1 items-start gap-9 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
           <div className="min-w-0">
             <div className="mb-8 max-w-[40rem] border-b border-line pb-8">

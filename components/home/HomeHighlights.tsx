@@ -11,7 +11,7 @@ const paths = [
 export function HomeHighlights({ locale }: { locale: Locale }) {
   return (
     <section aria-label="Vybavení" className="border-y border-line bg-bg-alt">
-      <ul className="mx-auto grid max-w-[1200px] grid-cols-2 gap-y-6 px-4 py-7 sm:px-6 md:grid-cols-4 md:py-9">
+      <ul className="site-container grid grid-cols-2 gap-y-6 px-4 py-7 sm:px-6 md:grid-cols-4 md:py-9">
         {getDict(locale).highlights.items.map((item, index) => (
           <li
             key={item}

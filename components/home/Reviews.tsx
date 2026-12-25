@@ -70,7 +70,7 @@ export function Reviews({ locale }: { locale: Locale }) {
       id="recenze"
       className="scroll-mt-3 border-t border-line bg-bg-alt py-14 md:py-18 lg:py-22"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+      <div className="site-container px-5 sm:px-6">
         <div className="mb-7 flex items-start justify-between gap-3 sm:mb-10 sm:items-end">
           <SectionHeader
             align="left"

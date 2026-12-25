@@ -25,7 +25,7 @@ export function Apartments({ locale }: { locale: Locale }) {
 
   return (
     <section className="border-t border-line bg-bg py-14 md:py-18 lg:py-22">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-6">
+      <div className="site-container px-5 sm:px-6">
         <SectionHeader
           align="left"
           titleAs="h1"

@@ -23,6 +23,14 @@
 :root {
   --nav-h: 76px;
   --bg-alt: var(--color-bg-alt);
+  /* Stay at 1200px through 1920px, then grow smoothly on 32" screens. */
+  --content-max: clamp(1200px, calc(100vw - 720px), 1760px);
+}
+
+.site-container {
+  width: 100%;
+  max-width: var(--content-max);
+  margin-inline: auto;
 }
 
 .text-wrap-balance {
@@ -153,7 +161,7 @@
 
 .hero-shell {
   position: relative;
-  width: min(100%, 1200px);
+  width: min(100%, var(--content-max));
   margin-inline: auto;
   padding: calc(var(--nav-h) + 32px) 20px max(44px, 7svh);
 }
@@ -320,9 +328,20 @@
   }
 }
 
+.home-fold {
+  display: block;
+}
+
 @media (min-width: 1024px) {
+  .home-fold {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
   .hero {
-    min-height: clamp(600px, calc(100svh - 104px), 890px);
+    flex: 1 1 auto;
+    min-height: 600px;
     align-items: center;
     background: var(--color-bg);
     color: var(--color-ink);
@@ -330,7 +349,7 @@
 
   .hero-media {
     left: auto;
-    width: 54%;
+    width: clamp(54%, calc(54% + (100vw - 1920px) / 640px * 8%), 62%);
     top: var(--nav-h);
     height: calc(100% - var(--nav-h));
   }
@@ -349,7 +368,7 @@
     padding: calc(var(--nav-h) + 52px) 24px 52px;
   }
   .hero-copy {
-    max-width: 48%;
+    max-width: min(48%, 36rem);
   }
   .hero-kicker,
   .hero-btn-call {
@@ -370,6 +389,22 @@
   }
   .hero-rating {
     margin-top: 24px;
+  }
+}
+
+@media (min-width: 1921px) {
+  .hero-photo {
+    object-position: 58% center;
+  }
+
+  .hero-media::after {
+    background: linear-gradient(
+      90deg,
+      var(--color-bg),
+      rgba(246, 243, 239, 0.88) 14%,
+      rgba(246, 243, 239, 0.32) 38%,
+      transparent 64%
+    );
   }
 }
 

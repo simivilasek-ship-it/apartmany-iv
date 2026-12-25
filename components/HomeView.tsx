@@ -17,8 +17,10 @@ export function HomeView({ locale }: { locale: Locale }) {
       page="home"
       jsonLd={[buildSiteJsonLd(locale), buildFaqJsonLd(locale)]}
     >
-      <Hero locale={locale} />
-      <HomeHighlights locale={locale} />
+      <div className="home-fold">
+        <Hero locale={locale} />
+        <HomeHighlights locale={locale} />
+      </div>
       <HomeTeasers locale={locale} />
       <Pricing locale={locale} />
       <Surroundings locale={locale} />
